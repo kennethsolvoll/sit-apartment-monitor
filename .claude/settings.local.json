@@ -17,7 +17,8 @@
       "Read(//tmp/**)",
       "Bash(curl -s \"https://bolig.sit.no/app-2ff5ebcf95c74bd6202c.js\")",
       "Bash(curl -s \"https://bolig.sit.no/d07e0083108d9b3a848d30b59cbb2dcbbed62e5f-aa44179162820311fe45.js\")",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(node -e \"import\\('twilio'\\).then\\(m => console.log\\(Object.keys\\(m\\).join\\(', '\\)\\)\\)\")"
     ]
   }
 }

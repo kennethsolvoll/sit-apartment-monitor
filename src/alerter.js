@@ -1,5 +1,4 @@
 import Pushover from 'pushover-notifications';
-import twilio from 'twilio';
 import { config } from './config.js';
 
 let pushoverClient = null;
@@ -13,7 +12,8 @@ if (config.pushover) {
 }
 
 if (config.twilio) {
-  twilioClient = twilio(config.twilio.accountSid, config.twilio.authToken);
+  const Twilio = (await import('twilio')).default;
+  twilioClient = new Twilio(config.twilio.accountSid, config.twilio.authToken);
 }
 
 function unitUrl(unitId) {
@@ -24,25 +24,30 @@ async function sendPushover(unitId) {
   if (!pushoverClient) return;
   const url = unitUrl(unitId);
   return new Promise((resolve) => {
-    pushoverClient.send(
-      {
-        title: `BOLIG LEDIG: ${unitId}`,
-        message: `Unit ${unitId} is available! Book now: ${url}`,
-        priority: 2,
-        expire: 3600,
-        retry: 60,
-        sound: 'siren',
-      },
-      (err, result) => {
-        if (err) {
-          console.error(`[ERROR] Pushover failed for ${unitId}:`, err.message);
-          resolve(false);
-        } else {
-          console.log(`[INFO] Pushover alert sent for ${unitId}`);
-          resolve(true);
-        }
-      },
-    );
+    try {
+      pushoverClient.send(
+        {
+          title: `BOLIG LEDIG: ${unitId}`,
+          message: `Unit ${unitId} is available! Book now: ${url}`,
+          priority: 2,
+          expire: 3600,
+          retry: 60,
+          sound: 'siren',
+        },
+        (err, result) => {
+          if (err) {
+            console.error(`[ERROR] Pushover failed for ${unitId}:`, err.message);
+            resolve(false);
+          } else {
+            console.log(`[INFO] Pushover alert sent for ${unitId}`);
+            resolve(true);
+          }
+        },
+      );
+    } catch (err) {
+      console.error(`[ERROR] Pushover failed for ${unitId}:`, err.message);
+      resolve(false);
+    }
   });
 }
 

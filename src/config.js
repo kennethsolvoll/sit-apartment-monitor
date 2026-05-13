@@ -32,12 +32,13 @@ const twilioAccountSid = optional('TWILIO_ACCOUNT_SID');
 const twilioAuthToken = optional('TWILIO_AUTH_TOKEN');
 const twilioPhoneNumber = optional('TWILIO_PHONE_NUMBER');
 const twilioToNumber = optional('TWILIO_TO_NUMBER');
-const twilioEnabled = !!(twilioAccountSid && twilioAuthToken && twilioPhoneNumber && twilioToNumber);
 
-if (!pushoverEnabled && !twilioEnabled) {
-  console.error('[ERROR] No alert channels configured. Set up Pushover or Twilio credentials in .env');
-  process.exit(1);
-}
+const isPlaceholder = (val) => !val || val.startsWith('your_') || val.startsWith('+1234');
+const twilioEnabled =
+  !isPlaceholder(twilioAccountSid) &&
+  !isPlaceholder(twilioAuthToken) &&
+  !isPlaceholder(twilioPhoneNumber) &&
+  !isPlaceholder(twilioToNumber);
 
 export const config = {
   units,
