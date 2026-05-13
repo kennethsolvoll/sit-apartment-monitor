@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(curl -s -L \"https://bolig.sit.no/en/unit/ma34-11/\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/en/unit/ma34-11/page-data.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/en/unit/pk04-51/page-data.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/2574916842.json\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)[:3000]\\)\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/3193128630.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/564042304.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/2994386550.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/3198459199.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/659103579.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/page-data/sq/d/811571142.json\")",
+      "Bash(curl -s \"https://bolig.sit.no/component---src-templates-unit-page-tsx-1fa059878cdf9015b130.js\")",
+      "Read(//tmp/**)",
+      "Bash(curl -s \"https://bolig.sit.no/app-2ff5ebcf95c74bd6202c.js\")",
+      "Bash(curl -s \"https://bolig.sit.no/d07e0083108d9b3a848d30b59cbb2dcbbed62e5f-aa44179162820311fe45.js\")",
+      "Bash(curl:*)"
+    ]
+  }
+}
