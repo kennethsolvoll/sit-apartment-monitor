@@ -31,6 +31,16 @@ export function markAlerted(unitId) {
   });
 }
 
+// Unit IDs currently believed to be available (used to detect ones that
+// dropped out of the latest results, i.e. became unavailable).
+export function trackedAvailableUnits() {
+  const ids = [];
+  for (const [id, entry] of state) {
+    if (entry.wasAvailable) ids.push(id);
+  }
+  return ids;
+}
+
 export function setAvailable(unitId) {
   const entry = state.get(unitId);
   state.set(unitId, {

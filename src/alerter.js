@@ -27,12 +27,11 @@ async function sendPushover(unitId) {
     try {
       pushoverClient.send(
         {
-          title: `BOLIG LEDIG: ${unitId}`,
-          message: `Unit ${unitId} is available! Book now: ${url}`,
-          priority: 2,
-          expire: 3600,
-          retry: 60,
-          sound: 'siren',
+          title: `Bolig ledig: ${unitId}`,
+          message: `Unit ${unitId} is available. Book: ${url}`,
+          priority: 0,
+          url,
+          url_title: `Book ${unitId}`,
         },
         (err, result) => {
           if (err) {

@@ -14,21 +14,31 @@ query GetHousingIds($input: GetHousingsInput!) {
 }
 `;
 
-export async function checkAvailability(unitIds) {
+// Builds the GraphQL filter from config. The API filters server-side, and with
+// showUnavailable:false it returns ONLY currently-available units that match.
+function buildFilter({ units, locations, residenceCategories }) {
+  const input = {
+    pageSize: 1000,
+    showUnavailable: false,
+    reservationCode: '',
+    includeFilterCounts: false,
+  };
+  if (units.length > 0) input.rentalObjectIds = units;
+  if (locations.length > 0) {
+    input.location = locations.map((parent) => ({ parent, children: [] }));
+  }
+  if (residenceCategories.length > 0) input.residenceCategories = residenceCategories;
+  return input;
+}
+
+export async function checkAvailability(config) {
   try {
     const res = await fetch(GRAPHQL_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         query: QUERY,
-        variables: {
-          input: {
-            rentalObjectIds: unitIds,
-            showUnavailable: true,
-            reservationCode: '',
-            includeFilterCounts: false,
-          },
-        },
+        variables: { input: buildFilter(config) },
       }),
     });
 
