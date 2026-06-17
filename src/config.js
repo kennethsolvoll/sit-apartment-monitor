@@ -38,7 +38,6 @@ const residenceCategories = process.env.RESIDENCE_CATEGORIES
     : [];
 
 const pollIntervalSec = Math.max(10, parseInt(process.env.POLL_INTERVAL || '60', 10));
-const alertCooldownMin = Math.max(1, parseInt(process.env.ALERT_COOLDOWN_MINUTES || '30', 10));
 
 const pushoverUserKey = optional('PUSHOVER_USER_KEY');
 const pushoverApiToken = optional('PUSHOVER_API_TOKEN');
@@ -61,7 +60,6 @@ export const config = {
   locations,
   residenceCategories,
   pollIntervalMs: pollIntervalSec * 1000,
-  alertCooldownMs: alertCooldownMin * 60 * 1000,
   pushover: pushoverEnabled
     ? { userKey: pushoverUserKey, apiToken: pushoverApiToken }
     : null,

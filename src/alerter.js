@@ -29,7 +29,10 @@ async function sendPushover(unitId) {
         {
           title: `Bolig ledig: ${unitId}`,
           message: `Unit ${unitId} is available. Book: ${url}`,
-          priority: 0,
+          priority: 2,
+          expire: 3600,
+          retry: 30,
+          sound: 'bugle',
           url,
           url_title: `Book ${unitId}`,
         },

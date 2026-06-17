@@ -53,6 +53,12 @@ Edit `.env`:
 | `RESIDENCE_CATEGORIES` | No | apartments | Comma-separated types (see below); defaults to apartments only |
 | `UNITS` | Yes* | — | Comma-separated unit IDs (e.g. `MA34-11,PK04-51`) to monitor specific units |
 | `POLL_INTERVAL` | No | `60` | Seconds between checks (minimum 10) |
+| `PUSHOVER_USER_KEY` | Yes | — | Your Pushover user key |
+| `PUSHOVER_API_TOKEN` | Yes | — | Your Pushover application API token |
+| `TWILIO_ACCOUNT_SID` | No | — | Twilio Account SID (skip to disable SMS) |
+| `TWILIO_AUTH_TOKEN` | No | — | Twilio Auth Token |
+| `TWILIO_PHONE_NUMBER` | No | — | Your Twilio phone number (sender) |
+| `TWILIO_TO_NUMBER` | No | — | Your personal phone number (receiver) |
 
 \* Set at least one of `LOCATIONS` or `UNITS`.
 
@@ -62,13 +68,6 @@ Edit `.env`:
 - **Dorm rooms** (*hybler*): `HybelK`, `HybelKB`
 
 If `RESIDENCE_CATEGORIES` is unset, the monitor defaults to apartments only. To monitor everything, list all categories.
-| `PUSHOVER_USER_KEY` | Yes | — | Your Pushover user key |
-| `PUSHOVER_API_TOKEN` | Yes | — | Your Pushover application API token |
-| `TWILIO_ACCOUNT_SID` | No | — | Twilio Account SID (skip to disable SMS) |
-| `TWILIO_AUTH_TOKEN` | No | — | Twilio Auth Token |
-| `TWILIO_PHONE_NUMBER` | No | — | Your Twilio phone number (sender) |
-| `TWILIO_TO_NUMBER` | No | — | Your personal phone number (receiver) |
-| `ALERT_COOLDOWN_MINUTES` | No | `30` | Minutes before re-alerting for the same unit |
 
 ### Finding unit IDs
 
@@ -102,7 +101,6 @@ You'll see output like:
 Locations: Trondheim
 Residence categories: 1-roms, 2-roms, 3-roms, 4-roms, 5-roms, 2rompar
 Poll interval: 60s
-Alert cooldown: 30min
 Pushover: enabled
 Twilio: disabled
 =========================
@@ -199,6 +197,7 @@ pm2 restart sit-apartment-monitor
 ## How alerts behave
 
 - **On first availability**: Pushover notification fires immediately at normal priority (respects silent mode and Do Not Disturb), with a tap-through booking link
-- **While still available**: Re-alerts every `ALERT_COOLDOWN_MINUTES` (default 30 min) in case you missed the first one
-- **When unit goes unavailable**: Alert state resets so the next availability triggers a fresh alert
+- **Once alerted**: That unit won't alert again, even if it goes unavailable and reappears later — you only hear about each unit once
 - **If the API is down**: Logs an error and continues polling — never crashes
+
+> Alert state is in-memory, so restarting the monitor clears it: any unit that's currently available will alert once more after a restart.
